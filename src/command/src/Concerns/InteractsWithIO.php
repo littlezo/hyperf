@@ -416,7 +416,12 @@ trait InteractsWithIO
      */
     protected function parseVerbosity($level = null)
     {
-        if ($level !== null && isset($this->verbosityMap[$level])) {
+        // PHP 8.5：null 作为数组下标已弃用；null 表示使用默认 verbosity。
+        if ($level === null) {
+            return $this->verbosity;
+        }
+
+        if (isset($this->verbosityMap[$level])) {
             $level = $this->verbosityMap[$level];
         } elseif (! is_int($level)) {
             $level = $this->verbosity;

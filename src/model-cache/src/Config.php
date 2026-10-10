@@ -34,6 +34,12 @@ class Config
     protected DateInterval|int $ttl = 3600;
 
     /**
+     * The jitter ratio applied to integer ttl to spread expirations and avoid cache avalanche.
+     * 0 disables jitter.
+     */
+    protected float $ttlJitter = 0.1;
+
+    /**
      * The lifetime of empty model cache.
      */
     protected int $emptyModelTtl = 60;
@@ -60,6 +66,9 @@ class Config
         }
         if (isset($values['ttl'])) {
             $this->ttl = $values['ttl'];
+        }
+        if (isset($values['ttl_jitter'])) {
+            $this->ttlJitter = (float) $values['ttl_jitter'];
         }
         if (isset($values['load_script'])) {
             $this->loadScript = $values['load_script'];
@@ -124,6 +133,17 @@ class Config
     public function setTtl(DateInterval|int $ttl): Config
     {
         $this->ttl = $ttl;
+        return $this;
+    }
+
+    public function getTtlJitter(): float
+    {
+        return $this->ttlJitter;
+    }
+
+    public function setTtlJitter(float $ttlJitter): Config
+    {
+        $this->ttlJitter = $ttlJitter;
         return $this;
     }
 

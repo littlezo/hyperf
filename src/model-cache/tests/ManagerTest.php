@@ -83,6 +83,7 @@ class ManagerTest extends TestCase
         $handler->shouldReceive('getConfig')->andReturnUsing(function () {
             return new ModelCache\Config([
                 'ttl' => 1000,
+                'ttl_jitter' => 0,
             ], 'default');
         });
         $manager = new ManagerStub($container);

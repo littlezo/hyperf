@@ -240,10 +240,30 @@ class Manager
 
     protected function getCacheTTL(Model $instance, HandlerInterface $handler): DateInterval|int
     {
-        if ($instance instanceof CacheableInterface) {
-            return $instance->getCacheTTL() ?? $handler->getConfig()->getTtl();
+        $config = $handler->getConfig();
+        $ttl = $instance instanceof CacheableInterface
+            ? ($instance->getCacheTTL() ?? $config->getTtl())
+            : $config->getTtl();
+
+        return $this->jitterTtl($ttl, $config->getTtlJitter());
+    }
+
+    /**
+     * Apply a per-key random jitter to an integer ttl so that expirations are spread out
+     * and a simultaneous expiry of every key (cache avalanche) is avoided.
+     */
+    protected function jitterTtl(DateInterval|int $ttl, float $jitter): DateInterval|int
+    {
+        if (! is_int($ttl) || $ttl <= 1 || $jitter <= 0.0) {
+            return $ttl;
         }
-        return $handler->getConfig()->getTtl();
+
+        $delta = (int) round($ttl * $jitter);
+        if ($delta < 1) {
+            return $ttl;
+        }
+
+        return max(1, $ttl + random_int(-$delta, $delta));
     }
 
     /**

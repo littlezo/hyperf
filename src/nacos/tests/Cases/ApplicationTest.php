@@ -23,6 +23,8 @@ use Hyperf\Nacos\Provider\V2;
 use HyperfTest\Nacos\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 
+require_once __DIR__ . '/../AbstractTestCase.php';
+
 /**
  * @internal
  * @coversNothing

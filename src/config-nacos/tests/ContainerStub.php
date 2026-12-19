@@ -26,13 +26,14 @@ use Psr\Container\ContainerInterface;
 
 class ContainerStub
 {
-    public static function getContainer($handler = null)
+    public static function getContainer($handler = null, string $version = '1.0', ?array $listenerConfig = null)
     {
         $container = Mockery::mock(ContainerInterface::class);
         ApplicationContext::setContainer($container);
 
-        $container->shouldReceive('get')->with(Application::class)->andReturnUsing(function () use ($handler) {
+        $container->shouldReceive('get')->with(Application::class)->andReturnUsing(function () use ($handler, $version) {
             return new Application(new Config([
+                'version' => $version,
                 'guzzle_config' => [
                     'handler' => $handler ?? new HandlerMockery(),
                     'headers' => [
@@ -55,7 +56,7 @@ class ContainerStub
                         'merge_mode' => Constants::CONFIG_MERGE_OVERWRITE,
                         'reload_interval' => 1,
                         'default_key' => 'nacos_default_config',
-                        'listener_config' => [
+                        'listener_config' => $listenerConfig ?? [
                             'nacos_config' => [
                                 'tenant' => 'tenant',
                                 'data_id' => 'json',

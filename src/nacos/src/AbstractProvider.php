@@ -105,8 +105,9 @@ abstract class AbstractProvider
 
     protected function getMseSignHeaders(array $data, string $secretKey): array
     {
-        $group = $data['group'] ?? '';
-        $tenant = $data['tenant'] ?? '';
+        // V3 请求使用 groupName / namespaceId；V1/V2 保持 group / tenant。
+        $group = $data['groupName'] ?? $data['group'] ?? '';
+        $tenant = $data['namespaceId'] ?? $data['tenant'] ?? '';
         $timeStamp = round(microtime(true) * 1000);
         $signStr = '';
 

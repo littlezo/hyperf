@@ -17,6 +17,9 @@ use Mockery;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__ . '/ContainerStub.php';
+require_once __DIR__ . '/HandlerMockery.php';
+
 /**
  * @internal
  * @coversNothing

@@ -19,6 +19,8 @@ use HyperfTest\Nacos\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use Psr\Http\Message\RequestInterface;
 
+require_once __DIR__ . '/../../AbstractTestCase.php';
+
 /**
  * @internal
  * @coversNothing

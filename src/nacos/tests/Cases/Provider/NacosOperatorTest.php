@@ -19,6 +19,9 @@ use HyperfTest\Nacos\AbstractTestCase;
 use HyperfTest\Nacos\HandlerMockery;
 use PHPUnit\Framework\Attributes\CoversNothing;
 
+require_once __DIR__ . '/../../AbstractTestCase.php';
+require_once __DIR__ . '/../../HandlerMockery.php';
+
 /**
  * @internal
  * @coversNothing

@@ -75,7 +75,7 @@
         "php-di/phpdoc-reader": "^2.2",
         "phpstan/phpstan": "^2.0",
         "phpunit/phpunit": "^11.0",
-        "predis/predis": "^1.1",
+        "predis/predis": "^1.1 || ^3.7.1",
         "promphp/prometheus_client_php": "~2.2.0",
         "ramsey/uuid": "^4.7",
         "reactivex/rxphp": "^2.0",

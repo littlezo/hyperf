@@ -81,7 +81,7 @@
         "reactivex/rxphp": "^2.0",
         "rector/rector": "^2.1",
         "slickdeals/statsd": "^3.0.1",
-        "smarty/smarty": "^3.1",
+        "smarty/smarty": "^4.5.7 || ^5.8.2",
         "squizlabs/php_codesniffer": "^3.4",
         "swoole/ide-helper": "dev-master",
         "swow/psr7-plus": "^1.0",

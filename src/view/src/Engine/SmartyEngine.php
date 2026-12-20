@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace Hyperf\View\Engine;
 
-use Smarty;
+use Smarty\Smarty;
 
 class SmartyEngine implements EngineInterface
 {

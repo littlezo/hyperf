@@ -62,7 +62,7 @@ class RenderTest extends TestCase
             $this->assertTrue(false);
         } catch (Throwable $throwable) {
             $this->assertInstanceOf(RenderException::class, $throwable);
-            $this->assertSame("Unable to load template 'file:index2.tpl'", $throwable->getMessage());
+            $this->assertSame("Unable to load 'file:index2.tpl'", $throwable->getMessage());
             $this->assertNotNull($throwable->getPrevious());
         }
     }
